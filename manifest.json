@@ -1,0 +1,41 @@
+{
+  "name": "protocolsioagent",
+  "display_name": "ProtocolsIOAgent",
+  "description": "MCP access to Protocols.io public and authenticated protocol metadata for method discovery, citation, and reproducible protocol review.",
+  "version": "0.1.0",
+  "entry_point": "protocolsioagent",
+  "repository": "https://github.com/BaranziniLab/ProtocolsIOAgent",
+  "license": "Apache-2.0",
+  "tools_count": 4,
+  "env_vars": [
+    {
+      "key": "PROTOCOLS_IO_TOKEN",
+      "required": false,
+      "auto_propagate": false,
+      "description": "Protocols.io API token for private workspace access",
+      "secret": true
+    },
+    {
+      "key": "PROTOCOLS_IO_BASE_URL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "https://www.protocols.io/api/v3",
+      "description": "Protocols.io API base URL",
+      "secret": false
+    },
+    {
+      "key": "PROTOCOLS_IO_LOG_LEVEL",
+      "required": false,
+      "auto_propagate": true,
+      "default": "INFO",
+      "description": "Logging level",
+      "secret": false
+    }
+  ],
+  "skills": [
+    {
+      "name": "protocols-io-methods",
+      "description": "Use ProtocolsIOAgent for Protocols.io platform-aware scientific workflow inspection and guarded API access."
+    }
+  ]
+}
