@@ -1,4 +1,4 @@
-from protocolsioagent.cli import main
+from protocolsioagent.server import main
 
 if __name__ == "__main__":
     main()

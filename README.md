@@ -1,42 +1,60 @@
 # ProtocolsIOAgent
 
-MCP access to Protocols.io public and authenticated protocol metadata for method discovery, citation, and reproducible protocol review.
+Search and read protocols.io protocols for method discovery, citation and reproducible protocol review. Your access token goes only to www.protocols.io.
 
-This repository follows the BioRouter `.brxt` extension convention used by `SPOKEAgent` and `UCSFOMOPAgent`: a root `manifest.json`, Python package under `src/`, and optional bundled skills under `skills/`.
+Current version: **0.2.0**
 
-## Tools
-
-- `get_protocolsioagent_status`: report configured environment variables without revealing secrets.
-- `get_protocolsioagent_request_plan`: explain whether an API request is read-only or requires explicit mutation approval.
-- `call_protocolsioagent_api`: call a platform API endpoint with write methods blocked unless `allow_mutation=true`.
-- `summarize_protocolsioagent_resource`: summarize a JSON export or API payload without making a network call.
-
-## Configuration
-
-| Variable | Required | Secret | Purpose |
-|---|---:|---:|---|
-| `PROTOCOLS_IO_TOKEN` | false | true | Protocols.io API token for private workspace access |
-| `PROTOCOLS_IO_BASE_URL` | false | false | Protocols.io API base URL |
-| `PROTOCOLS_IO_LOG_LEVEL` | false | false | Logging level |
-
-
-## Build
-
-```bash
-uv sync
-scripts/build_brxt.sh
-```
-
-The bundle is written to `dist/protocolsioagent.brxt`.
-
-## Install in BioRouter
+This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
+1.0.0. Install it from BAAM in Biorouter, or from a file:
 
 ```bash
 biorouter extension install dist/protocolsioagent.brxt
 ```
 
-Add the required secrets with `--secret KEY=value` or configure them in the BioRouter UI.
+## Tools
+
+- `protocolsio_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `protocolsio_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
+
+## Targets
+
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `protocolsio` | `https://www.protocols.io/api/v3` | `PROTOCOLS_IO_TOKEN` (bearer, optional) | GET `/**` | none |
+
+## Settings
+
+| Variable | Required | Secret | Purpose |
+| --- | --- | --- | --- |
+| `PROTOCOLS_IO_TOKEN` | no | yes | protocols.io client access token. The v3 API answers 'Authorization token is not correct' without one. |
+| `PROTOCOLS_IO_LOG_LEVEL` | no | no | Logging level |
+
+## How it protects your credentials
+
+- Each credential is attached only to requests for its own target's host. A full URL
+  that names another host, a path starting with `//`, plain `http` and a redirect to
+  another host are all refused, so a prompt that names a URL cannot move a key off
+  the service it belongs to.
+- Reads use `GET`, or `POST` on the routes declared as reads. Writes go through a
+  separate tool that Biorouter asks you to approve every time, and only to declared
+  routes.
+- The extension never runs a local command. Use Biorouter's Developer shell for that.
+- Credential values never appear in tool results, error messages or logs.
+
+## Develop and release
+
+```bash
+uv sync
+uv run python -m unittest discover -s tests -v   # contract tests and leak suite
+uv run python scripts/build_brxt.py               # writes dist/protocolsioagent.brxt and SHA256SUMS
+uv run python scripts/version.py X.Y.Z            # moves every version string together
+```
+
+Push a tag `vX.Y.Z` equal to the manifest version to publish a release. The release
+workflow refuses any other tag. Do not edit `src/protocolsioagent/_kit/` or `tests/kit_testing/`:
+they are vendored from the kit in the Biorouter repository
+(`scripts/brxt-adapter-kit/`, documented in `docs/extensions/brxt-adapter-kit.md`).
 
 ## License
 
-Apache-2.0. See `LICENSE`.
+Apache-2.0. See `LICENSE` and `NOTICE`.

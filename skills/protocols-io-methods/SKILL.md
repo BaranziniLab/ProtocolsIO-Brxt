@@ -1,25 +1,30 @@
 ---
 name: protocols-io-methods
-description: Use ProtocolsIOAgent when working with Protocols.io platform data, API resources, provenance, or reproducibility checks from inside BioRouter.
-license: Apache-2.0
-user-invocable: false
+description: "How to call ProtocolsIOAgent's tools to search and read protocols."
 ---
 
-# ProtocolsIOAgent Skill
+# Calling ProtocolsIOAgent
 
-Use this extension to find, inspect, and cite protocols. Prefer public protocol reads unless the user explicitly provides a token for private workspaces.
+This skill says how to call the ProtocolsIOAgent extension's tools. For the method itself, use the BAAM skill `experimental-design`.
 
-## Operating rules
+## Tools
 
-- Start with `get_protocolsioagent_status` to confirm whether credentials and base URLs are configured.
-- Use `get_protocolsioagent_request_plan` before any endpoint that may create, update, launch, upload, or delete a resource.
-- Prefer read-only `GET` requests through `call_protocolsioagent_api` while exploring.
-- Do not pass `allow_mutation=true` unless the user has explicitly approved the exact operation, target resource, and expected side effect.
-- Preserve platform IDs, versions, owners/authors, timestamps, and URLs in any report.
-- Never print API tokens, passwords, bearer headers, or session cookies.
+- `protocolsio_status`: shows which targets are configured, their routes and which settings are present. It never shows a value and makes no network call.
+- `protocolsio_get`: reads from a target. It sends `GET`, or `POST` on routes declared as reads, and is marked read only, so Biorouter's Smart approval runs it without asking.
 
-## Useful starting endpoints
+## Targets
 
-- `/protocols`
-- `/protocols/{id}`
-- `/search`
+| Target | Base URL | Credential | Reads | Writes |
+| --- | --- | --- | --- | --- |
+| `protocolsio` | `https://www.protocols.io/api/v3` | `PROTOCOLS_IO_TOKEN` (bearer, optional) | GET `/**` | none |
+
+## Rules
+
+- Call `protocolsio_status` first. It shows which targets are configured and which
+  settings are missing, without showing any value.
+- Pass `path` relative to the target's base URL, for example `/protocols`. Put
+  query values in `query`, not in the path.
+- A full URL is accepted only on the target's own host. The extension refuses any
+  other host, so do not try to reach other services through it.
+- Never put a credential in a tool argument. The extension attaches it.
+- This extension is read only: it has no write tool.

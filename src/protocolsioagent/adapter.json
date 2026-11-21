@@ -1,0 +1,29 @@
+{
+  "kit_spec": 1,
+  "service": "protocolsio",
+  "service_title": "protocols.io",
+  "kind": "adapter",
+  "log_level_env": "PROTOCOLS_IO_LOG_LEVEL",
+  "instructions": "ProtocolsIOAgent is read only. Search protocols with GET /protocols and query values such as filter=public, key=<search words> and page_size. The v3 API needs an access token (PROTOCOLS_IO_TOKEN); without one it answers with an authorization error.",
+  "targets": [
+    {
+      "name": "protocolsio",
+      "title": "protocols.io API v3",
+      "base_url": "https://www.protocols.io/api/v3",
+      "credential": {
+        "env": "PROTOCOLS_IO_TOKEN",
+        "scheme": "bearer",
+        "required": false
+      },
+      "get_routes": [
+        "/**"
+      ],
+      "documentation": "https://apidoc.protocols.io/",
+      "examples": [
+        "/protocols"
+      ]
+    }
+  ],
+  "id": "protocolsioagent",
+  "display_name": "ProtocolsIOAgent"
+}
