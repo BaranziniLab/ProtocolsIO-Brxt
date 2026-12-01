@@ -2,7 +2,7 @@
   "name": "protocolsioagent",
   "display_name": "ProtocolsIOAgent",
   "description": "Search and read protocols.io protocols for method discovery, citation and reproducible protocol review. Your access token goes only to www.protocols.io.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "entry_point": "protocolsioagent",
   "repository": "https://github.com/BaranziniLab/ProtocolsIOAgent",
   "license": "Apache-2.0",
@@ -29,5 +29,10 @@
       "name": "protocols-io-methods",
       "description": "How to call ProtocolsIOAgent's tools to search and read protocols."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }
