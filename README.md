@@ -1,8 +1,12 @@
-# ProtocolsIOAgent
+# Protocols.io
+
+A Biorouter extension for protocols.io.
 
 Search and read protocols.io protocols for method discovery, citation and reproducible protocol review. Your access token goes only to www.protocols.io.
 
-Current version: **0.2.1**
+Current version: **0.2.2**
+
+Source and releases: https://github.com/BaranziniLab/biorouter-protocols-io
 
 This is a Biorouter extension (a `.brxt` bundle) built on the BRXT adapter kit
 1.1.0. Install it from BAAM in Biorouter, or from a file:
